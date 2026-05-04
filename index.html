@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Experiencia RV - Aparcamiento Interactivo</title>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v6.1.1/dist/aframe-extras.loaders.min.js"></script>
+  </head>
+  <body>
+    <a-scene>
+      <a-assets>
+        <img id="fondo-parking" src="parking.jpg">
+        <a-asset-item id="modelo-lowpoly" src="low_poly_car.glb"></a-asset-item>
+        <a-asset-item id="modelo-syclone" src="vehicle_-_gmc_syclone.glb"></a-asset-item>
+        <a-asset-item id="modelo-cartoon" src="carro_cartoon.glb"></a-asset-item>
+      </a-assets>
+
+      <!-- Fondo 360 del aparcamiento -->
+      <a-sky src="#fondo-parking" rotation="0 -90 0"></a-sky>
+
+      <!-- Low Poly Car — izquierda -->
+      <a-gltf-model
+        src="#modelo-lowpoly"
+        position="-10 -0.5 10"
+        rotation="0 30 0"
+        scale="0.04 0.04 0.04">
+      </a-gltf-model>
+
+      <!-- GMC Syclone — centro -->
+      <a-gltf-model
+        src="#modelo-syclone"
+        position="0 -0.5 -50"
+        rotation="0 0 0"
+        scale="5 5 5">
+      </a-gltf-model>
+
+      <!-- Carro Cartoon — derecha -->
+      <a-gltf-model
+        src="#modelo-cartoon"
+        position="2 -0.5 -4"
+        rotation="0 -30 0"
+        scale="0.5 0.5 0.5">
+      </a-gltf-model>
+
+      <!-- Iluminación -->
+      <a-light type="ambient" color="#ffffff" intensity="0.8"></a-light>
+      <a-light type="directional" color="#ffffff" intensity="1.2" position="5 10 5"></a-light>
+
+      <!-- Cámara sin plano de suelo -->
+      <a-camera position="0 1.6 0" wasd-controls="enabled: true">
+        <a-cursor color="#FFFFFF" fuse="false"></a-cursor>
+      </a-camera>
+    </a-scene>
+  </body>
+</html>
